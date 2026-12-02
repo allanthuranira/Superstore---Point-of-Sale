@@ -1,0 +1,11 @@
+# Pretty URLs: makes index.php?page=x work as /?page=x and protects the data folder.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# Never serve the database file directly.
+<FilesMatch "\.sqlite$">
+    Require all denied
+</FilesMatch>
